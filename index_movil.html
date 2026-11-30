@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6e7ea">
+  <title>Valentine's Day Card</title>
+  <link rel="stylesheet" href="./style_movil.css">
+</head>
+<body>
+  <main class="page">
+    <h1>¡Esto es para ti!</h1>
+
+    <button class="card" id="card" type="button" aria-expanded="true" aria-label="Abrir tarjeta">
+      <span class="message" aria-hidden="true">
+        <span>Hola amor <3 Gracias por existir en mi vida</span>
+      </span>
+
+      <span class="heart heart--red" aria-hidden="true"></span>
+      <span class="heart heart--white" aria-hidden="true"></span>
+    </button>
+
+    <p class="hint" id="hint">Toca el corazón para abrirlo</p>
+  </main>
+
+  <script>
+    const card = document.getElementById('card');
+    const hint = document.getElementById('hint');
+
+    function setCard(open) {
+      card.classList.toggle('is-open', open);
+      card.setAttribute('aria-expanded', String(open));
+      card.setAttribute('aria-label', open ? 'Cerrar tarjeta' : 'Abrir tarjeta');
+      hint.textContent = open ? 'Toca nuevamente para cerrarlo' : 'Toca el corazón para abrirlo';
+    }
+
+    card.addEventListener('click', () => {
+      setCard(!card.classList.contains('is-open'));
+    });
+  </script>
+</body>
+</html>
